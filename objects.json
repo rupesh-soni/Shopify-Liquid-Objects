@@ -1,0 +1,664 @@
+{
+  "scopes": [
+    { "id": "global", "label": "Global" },
+    { "id": "products", "label": "Products" },
+    { "id": "collections", "label": "Collections" },
+    { "id": "collections_list", "label": "Collections list" },
+    { "id": "cart", "label": "Cart" },
+    { "id": "pages", "label": "Pages" },
+    { "id": "blogs", "label": "Blogs" },
+    { "id": "blog_posts", "label": "Blog posts" },
+    { "id": "gift_card", "label": "Gift card" },
+    { "id": "search", "label": "Search" },
+    { "id": "checkout", "label": "Checkout" },
+    { "id": "account", "label": "Account" }
+  ],
+  "objects": [
+    {
+      "name": "product",
+      "scope": ["products", "collections", "home", "search"],
+      "tag": "template",
+      "desc": "The product being viewed.",
+      "props": [
+        ["product.title", "Product name"],
+        ["product.handle", "URL slug"],
+        ["product.id", "Unique ID"],
+        ["product.type", "Product type"],
+        ["product.vendor", "Vendor name"],
+        ["product.price", "Price in cents"],
+        ["product.price_min", "Lowest variant price"],
+        ["product.price_max", "Highest variant price"],
+        ["product.compare_at_price", "Original price"],
+        ["product.available", "In stock?"],
+        ["product.url", "URL path"],
+        ["product.images", "Array of images"],
+        ["product.featured_image", "First image"],
+        ["product.variants", "Array of variants"],
+        ["product.selected_variant", "Variant from URL param"],
+        ["product.options", "Option names (Size, Color…)"],
+        ["product.tags", "Array of tags"],
+        ["product.description", "HTML description"],
+        ["product.content", "Alias for description"],
+        ["product.collections", "Collections it belongs to"],
+        ["product.template_suffix", "Template suffix"],
+        ["product.metafields", "Custom metafields"],
+        ["product.has_only_default_variant", "True if no variants"],
+        ["product.requires_selling_plan", "Requires subscription?"],
+        ["product.selling_plan_groups", "Subscription plans"]
+      ]
+    },
+    {
+      "name": "variant",
+      "scope": ["products"],
+      "tag": "template",
+      "desc": "A specific product variant.",
+      "props": [
+        ["variant.id", "Variant ID"],
+        ["variant.title", "e.g. 'Red / Large'"],
+        ["variant.price", "Price in cents"],
+        ["variant.compare_at_price", "Original price"],
+        ["variant.available", "In stock?"],
+        ["variant.sku", "Stock keeping unit"],
+        ["variant.inventory_quantity", "Stock count"],
+        ["variant.inventory_management", "null / 'shopify'"],
+        ["variant.inventory_policy", "deny / continue"],
+        ["variant.requires_shipping", "Physical product?"],
+        ["variant.taxable", "Taxable?"],
+        ["variant.option1", "First option value"],
+        ["variant.option2", "Second option value"],
+        ["variant.option3", "Third option value"],
+        ["variant.image", "Variant image"],
+        ["variant.url", "URL with ?variant=ID"],
+        ["variant.weight", "Weight in grams"],
+        ["variant.weight_unit", "g / kg / lb / oz"],
+        ["variant.metafields", "Custom metafields"]
+      ]
+    },
+    {
+      "name": "collection",
+      "scope": ["collections", "collections_list", "home"],
+      "tag": "template",
+      "desc": "A product collection.",
+      "props": [
+        ["collection.title", "Collection name"],
+        ["collection.handle", "URL slug"],
+        ["collection.id", "ID"],
+        ["collection.description", "HTML description"],
+        ["collection.image", "Collection image"],
+        ["collection.url", "URL path"],
+        ["collection.products", "Paginated product array"],
+        ["collection.products_count", "Total product count"],
+        ["collection.all_products_count", "Unfiltered count"],
+        ["collection.all_tags", "All tags in collection"],
+        ["collection.all_types", "All product types"],
+        ["collection.all_vendors", "All vendors"],
+        ["collection.sort_by", "Active sort key"],
+        ["collection.default_sort_by", "Default sort key"],
+        ["collection.sort_options", "Available sorts"],
+        ["collection.filters", "Active filters array"],
+        ["collection.template_suffix", "Template suffix"],
+        ["collection.metafields", "Custom metafields"]
+      ]
+    },
+    {
+      "name": "collections",
+      "scope": ["collections_list"],
+      "tag": "template",
+      "desc": "Array of all collections (on list page).",
+      "props": [
+        ["collections[i].title", "Collection name"],
+        ["collections[i].handle", "URL slug"],
+        ["collections[i].image", "Collection image"],
+        ["collections[i].url", "URL"],
+        ["collections[i].products_count", "Number of products"]
+      ]
+    },
+    {
+      "name": "cart",
+      "scope": ["cart"],
+      "tag": "template",
+      "desc": "The current cart.",
+      "props": [
+        ["cart.item_count", "Total items"],
+        ["cart.items", "Array of line items"],
+        ["cart.total_price", "Total price in cents"],
+        ["cart.total_weight", "Total weight"],
+        ["cart.original_total_price", "Before discounts"],
+        ["cart.items_subtotal_price", "Items subtotal"],
+        ["cart.total_discount", "Discount total"],
+        ["cart.currency", "Cart currency"],
+        ["cart.note", "Cart note"],
+        ["cart.attributes", "Cart attributes"],
+        ["cart.taxes_included", "Taxes in price?"],
+        ["cart.requires_shipping", "Any physical items?"]
+      ]
+    },
+    {
+      "name": "line_item",
+      "scope": ["cart", "checkout"],
+      "tag": "template",
+      "desc": "A single item in the cart.",
+      "props": [
+        ["line_item.id", "Line item ID"],
+        ["line_item.product", "The product"],
+        ["line_item.variant", "The variant"],
+        ["line_item.title", "Product title"],
+        ["line_item.variant_title", "Variant title"],
+        ["line_item.quantity", "Qty"],
+        ["line_item.price", "Unit price in cents"],
+        ["line_item.line_price", "Qty × price"],
+        ["line_item.original_price", "Before discounts"],
+        ["line_item.sku", "SKU"],
+        ["line_item.image", "Item image"],
+        ["line_item.url", "Product URL"],
+        ["line_item.properties", "Custom properties"],
+        ["line_item.discounts", "Applied discounts"],
+        ["line_item.selling_plan_allocation", "Subscription info"]
+      ]
+    },
+    {
+      "name": "page",
+      "scope": ["pages"],
+      "tag": "template",
+      "desc": "A static page.",
+      "props": [
+        ["page.title", "Page title"],
+        ["page.handle", "URL slug"],
+        ["page.id", "Page ID"],
+        ["page.content", "HTML body content"],
+        ["page.author", "Author name"],
+        ["page.url", "URL path"],
+        ["page.published_at", "Publish date"],
+        ["page.template_suffix", "Template suffix"],
+        ["page.metafields", "Custom metafields"]
+      ]
+    },
+    {
+      "name": "blog",
+      "scope": ["blogs", "blog_posts"],
+      "tag": "template",
+      "desc": "A blog.",
+      "props": [
+        ["blog.title", "Blog title"],
+        ["blog.handle", "URL slug"],
+        ["blog.id", "Blog ID"],
+        ["blog.url", "URL path"],
+        ["blog.articles", "Paginated articles"],
+        ["blog.articles_count", "Total articles"],
+        ["blog.all_tags", "All tags in blog"],
+        ["blog.template_suffix", "Template suffix"],
+        ["blog.metafields", "Custom metafields"],
+        ["blog.moderated", "Comments moderated?"]
+      ]
+    },
+    {
+      "name": "article",
+      "scope": ["blog_posts"],
+      "tag": "template",
+      "desc": "A blog post.",
+      "props": [
+        ["article.title", "Post title"],
+        ["article.handle", "URL slug"],
+        ["article.id", "ID"],
+        ["article.content", "HTML body"],
+        ["article.excerpt", "Excerpt HTML"],
+        ["article.excerpt_or_content", "Excerpt if set, else content"],
+        ["article.author", "Author full name"],
+        ["article.url", "URL path"],
+        ["article.image", "Featured image"],
+        ["article.published_at", "Publish date"],
+        ["article.created_at", "Created date"],
+        ["article.updated_at", "Updated date"],
+        ["article.tags", "Array of tags"],
+        ["article.comments", "Published comments"],
+        ["article.comments_count", "Comment count"],
+        ["article.comments_enabled?", "Comments on?"],
+        ["article.user", "Author user object"],
+        ["article.template_suffix", "Template suffix"],
+        ["article.metafields", "Custom metafields"]
+      ]
+    },
+    {
+      "name": "comment",
+      "scope": ["blog_posts"],
+      "tag": "template",
+      "desc": "A blog comment.",
+      "props": [
+        ["comment.id", "Comment ID"],
+        ["comment.author", "Author name"],
+        ["comment.email", "Author email"],
+        ["comment.content", "Comment text"],
+        ["comment.created_at", "Date posted"],
+        ["comment.url", "Anchor URL"],
+        ["comment.status", "published / unapproved / spam"]
+      ]
+    },
+    {
+      "name": "gift_card",
+      "scope": ["gift_card"],
+      "tag": "template",
+      "desc": "The gift card being viewed.",
+      "props": [
+        ["gift_card.balance", "Remaining balance in cents"],
+        ["gift_card.currency", "Currency code"],
+        ["gift_card.code", "16-char code"],
+        ["gift_card.enabled", "Active?"],
+        ["gift_card.expired", "Is expired?"],
+        ["gift_card.expires_on", "Expiry date"],
+        ["gift_card.initial_value", "Original value in cents"],
+        ["gift_card.last_four_characters", "Last 4 of code"],
+        ["gift_card.message", "Gift message"],
+        ["gift_card.recipient", "Recipient if set"],
+        ["gift_card.product", "The gift card product"],
+        ["gift_card.qr_identifier", "QR code data"],
+        ["gift_card.url", "Gift card URL"]
+      ]
+    },
+    {
+      "name": "search",
+      "scope": ["search"],
+      "tag": "template",
+      "desc": "Search query and results.",
+      "props": [
+        ["search.performed", "Has a search been run?"],
+        ["search.terms", "Query string"],
+        ["search.results", "Array of result objects"],
+        ["search.results_count", "Result count"],
+        ["search.filters", "Available filters"],
+        ["search.sort_by", "Active sort"]
+      ]
+    },
+    {
+      "name": "predictive_search",
+      "scope": ["search"],
+      "tag": "template",
+      "desc": "Available in predictive search sections.",
+      "props": [
+        ["predictive_search.performed", "Search run?"],
+        ["predictive_search.terms", "Query"],
+        ["predictive_search.resources", "Results by type"],
+        ["predictive_search.resources.products", "Product hits"],
+        ["predictive_search.resources.collections", "Collection hits"],
+        ["predictive_search.resources.pages", "Page hits"],
+        ["predictive_search.resources.articles", "Article hits"],
+        ["predictive_search.resources.queries", "Suggested queries"]
+      ]
+    },
+    {
+      "name": "customer",
+      "scope": ["checkout", "account"],
+      "tag": "template",
+      "desc": "The logged-in customer.",
+      "props": [
+        ["customer.id", "Customer ID"],
+        ["customer.first_name", "First name"],
+        ["customer.last_name", "Last name"],
+        ["customer.name", "Full name"],
+        ["customer.email", "Email address"],
+        ["customer.phone", "Phone"],
+        ["customer.orders", "Order history"],
+        ["customer.orders_count", "Total orders"],
+        ["customer.total_spent", "Total spent in cents"],
+        ["customer.tags", "Customer tags"],
+        ["customer.default_address", "Default address"],
+        ["customer.addresses", "All addresses"],
+        ["customer.tax_exempt", "Tax exempt?"],
+        ["customer.accepts_marketing", "Opted in to email?"],
+        ["customer.last_order", "Most recent order"],
+        ["customer.metafields", "Custom metafields"]
+      ]
+    },
+    {
+      "name": "order",
+      "scope": ["checkout", "account"],
+      "tag": "template",
+      "desc": "A customer order.",
+      "props": [
+        ["order.id", "Order ID"],
+        ["order.name", "Order #1001"],
+        ["order.order_number", "Number only"],
+        ["order.created_at", "Date placed"],
+        ["order.cancel_reason", "If cancelled"],
+        ["order.cancelled", "Cancelled?"],
+        ["order.cancelled_at", "Cancellation date"],
+        ["order.line_items", "Array of line items"],
+        ["order.shipping_address", "Shipping address"],
+        ["order.billing_address", "Billing address"],
+        ["order.financial_status", "paid / pending…"],
+        ["order.fulfillment_status", "fulfilled / partial…"],
+        ["order.subtotal_price", "Before tax/ship"],
+        ["order.total_price", "Grand total"],
+        ["order.total_tax", "Tax amount"],
+        ["order.total_shipping_price_set", "Shipping cost"],
+        ["order.transactions", "Payment transactions"],
+        ["order.customer_url", "Order status URL"]
+      ]
+    },
+    {
+      "name": "address",
+      "scope": ["checkout", "account"],
+      "tag": "template",
+      "desc": "A postal address.",
+      "props": [
+        ["address.name", "Full name"],
+        ["address.first_name", "First name"],
+        ["address.last_name", "Last name"],
+        ["address.company", "Company"],
+        ["address.address1", "Street line 1"],
+        ["address.address2", "Line 2"],
+        ["address.city", "City"],
+        ["address.province", "State/Province"],
+        ["address.province_code", "2-char code"],
+        ["address.country", "Country"],
+        ["address.country_code", "ISO code"],
+        ["address.zip", "Postal code"],
+        ["address.phone", "Phone"]
+      ]
+    },
+    {
+      "name": "discount",
+      "scope": ["cart", "checkout"],
+      "tag": "template",
+      "desc": "An applied discount.",
+      "props": [
+        ["discount.title", "Discount code or name"],
+        ["discount.amount", "Discount amount in cents"],
+        ["discount.savings", "Savings amount"],
+        ["discount.total_amount", "Total discount"],
+        ["discount.code", "Discount code"],
+        ["discount.type", "FixedAmount / Percentage / FreeShipping"]
+      ]
+    },
+    {
+      "name": "recommendations",
+      "scope": ["products"],
+      "tag": "template",
+      "desc": "Product recommendations (via Ajax API).",
+      "props": [
+        ["recommendations.performed", "Loaded?"],
+        ["recommendations.products", "Array of recommended products"],
+        ["recommendations.products_count", "Count"],
+        ["recommendations.intent", "related / complementary"]
+      ]
+    },
+    {
+      "name": "filter",
+      "scope": ["collections", "search"],
+      "tag": "template",
+      "desc": "A storefront filter option.",
+      "props": [
+        ["filter.label", "Display label"],
+        ["filter.type", "list / price_range"],
+        ["filter.url_param", "URL param name"],
+        ["filter.values", "Array of filter values"],
+        ["filter.active_values", "Currently active values"],
+        ["filter.inactive_values", "Inactive values"],
+        ["filter.false_value", "Hidden input to remove filter"],
+        ["filter.min_value", "Price range min"],
+        ["filter.max_value", "Price range max"]
+      ]
+    },
+    {
+      "name": "selling_plan",
+      "scope": ["products"],
+      "tag": "template",
+      "desc": "A subscription / selling plan.",
+      "props": [
+        ["selling_plan.id", "Plan ID"],
+        ["selling_plan.name", "Plan name"],
+        ["selling_plan.description", "Plan description"],
+        ["selling_plan.group_id", "Group ID"],
+        ["selling_plan.options", "Plan options array"],
+        ["selling_plan.price_adjustments", "Price rules"],
+        ["selling_plan.checkout_charge", "Charge at checkout"],
+        ["selling_plan.recurring_deliveries", "Repeating?"]
+      ]
+    },
+    {
+      "name": "shop",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "The Shopify store itself.",
+      "props": [
+        ["shop.name", "Store name"],
+        ["shop.description", "Store description"],
+        ["shop.url", "Base URL"],
+        ["shop.secure_url", "https:// URL"],
+        ["shop.domain", "myshopify.com domain"],
+        ["shop.permanent_domain", "Custom domain"],
+        ["shop.email", "Store email"],
+        ["shop.phone", "Store phone"],
+        ["shop.address", "Store address"],
+        ["shop.currency", "Default currency"],
+        ["shop.money_format", "e.g. ${{amount}}"],
+        ["shop.money_with_currency_format", "With currency code"],
+        ["shop.taxes_included", "Tax in prices?"],
+        ["shop.metafields", "Custom metafields"],
+        ["shop.enabled_payment_types", "Available gateways"],
+        ["shop.locale", "Active locale"],
+        ["shop.published_locales", "All locales"],
+        ["shop.policies", "Privacy, refund, etc."]
+      ]
+    },
+    {
+      "name": "routes",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Auto-generated URL helpers.",
+      "props": [
+        ["routes.root_url", "/"],
+        ["routes.account_url", "/account"],
+        ["routes.account_login_url", "/account/login"],
+        ["routes.account_logout_url", "/account/logout"],
+        ["routes.account_register_url", "/account/register"],
+        ["routes.account_addresses_url", "/account/addresses"],
+        ["routes.collections_url", "/collections"],
+        ["routes.all_products_collection_url", "/collections/all"],
+        ["routes.cart_url", "/cart"],
+        ["routes.cart_add_url", "/cart/add"],
+        ["routes.cart_change_url", "/cart/change"],
+        ["routes.cart_clear_url", "/cart/clear"],
+        ["routes.product_recommendations_url", "/recommendations/products"],
+        ["routes.search_url", "/search"]
+      ]
+    },
+    {
+      "name": "request",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Current HTTP request details.",
+      "props": [
+        ["request.host", "Domain name"],
+        ["request.origin", "https://domain"],
+        ["request.path", "URL path e.g. /products/shirt"],
+        ["request.locale", "Active locale object"],
+        ["request.design_mode", "In theme editor?"],
+        ["request.page_type", "home / product / collection…"],
+        ["request.visual_preview_mode", "Unpublished theme preview?"]
+      ]
+    },
+    {
+      "name": "settings",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Theme customizer settings from settings_data.json.",
+      "props": [
+        ["settings.KEY", "Any key defined in settings_schema.json — values come from the theme editor"]
+      ]
+    },
+    {
+      "name": "section",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Current section rendering context.",
+      "props": [
+        ["section.id", "Unique section ID"],
+        ["section.settings", "Section-level settings"],
+        ["section.blocks", "Array of section blocks"],
+        ["section.index", "Position on page (1-based)"],
+        ["section.index0", "Position on page (0-based)"],
+        ["section.location", "template / aside…"]
+      ]
+    },
+    {
+      "name": "block",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "A block inside a section.",
+      "props": [
+        ["block.id", "Block ID"],
+        ["block.type", "Block type from schema"],
+        ["block.settings", "Block-level settings"],
+        ["block.shopify_attributes", "HTML data attrs for editor"]
+      ]
+    },
+    {
+      "name": "content_for_header",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Must-have tag in <head>. Outputs Shopify scripts.",
+      "props": [
+        ["{{ content_for_header }}", "Required in all theme layouts"]
+      ]
+    },
+    {
+      "name": "content_for_layout",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Outputs the current template inside a layout.",
+      "props": [
+        ["{{ content_for_layout }}", "Required in all theme layouts"]
+      ]
+    },
+    {
+      "name": "canonical_url",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Canonical URL for the current page.",
+      "props": [
+        ["canonical_url", "Full canonical URL string"]
+      ]
+    },
+    {
+      "name": "page_title",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "SEO page title for the current page.",
+      "props": [
+        ["page_title", "e.g. 'Product Name – Shop Name'"]
+      ]
+    },
+    {
+      "name": "page_description",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "SEO meta description for the current page.",
+      "props": [
+        ["page_description", "Text description"]
+      ]
+    },
+    {
+      "name": "template",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Info about the active template file.",
+      "props": [
+        ["template.name", "e.g. 'product'"],
+        ["template.suffix", "e.g. 'preorder'"],
+        ["template.directory", "e.g. 'product'"]
+      ]
+    },
+    {
+      "name": "theme",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "The active theme.",
+      "props": [
+        ["theme.id", "Theme ID"],
+        ["theme.name", "Theme name"],
+        ["theme.role", "main / unpublished"]
+      ]
+    },
+    {
+      "name": "linklists",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Navigation menus defined in admin.",
+      "props": [
+        ["linklists.HANDLE", "Access a specific linklist"],
+        ["linklists.HANDLE.title", "Menu title"],
+        ["linklists.HANDLE.links", "Array of link objects"],
+        ["link.title", "Link label"],
+        ["link.url", "Link URL"],
+        ["link.active", "Current page?"],
+        ["link.links", "Child links"],
+        ["link.type", "collection_link / product_link…"]
+      ]
+    },
+    {
+      "name": "paginate",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Pagination context inside a paginate block.",
+      "props": [
+        ["paginate.current_page", "Active page number"],
+        ["paginate.pages", "Total pages"],
+        ["paginate.items", "Total item count"],
+        ["paginate.page_size", "Items per page"],
+        ["paginate.previous", "Prev part"],
+        ["paginate.next", "Next part"],
+        ["paginate.parts", "All page parts (for full pagination)"]
+      ]
+    },
+    {
+      "name": "forloop",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Available inside any for loop.",
+      "props": [
+        ["forloop.index", "Current iteration (1-based)"],
+        ["forloop.index0", "Current iteration (0-based)"],
+        ["forloop.rindex", "Reverse index"],
+        ["forloop.rindex0", "Reverse index (0-based)"],
+        ["forloop.first", "First iteration?"],
+        ["forloop.last", "Last iteration?"],
+        ["forloop.length", "Total iterations"]
+      ]
+    },
+    {
+      "name": "tablerowloop",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Available inside a tablerow loop.",
+      "props": [
+        ["tablerowloop.col", "Current column"],
+        ["tablerowloop.col0", "Column 0-based"],
+        ["tablerowloop.col_first", "First column?"],
+        ["tablerowloop.col_last", "Last column?"],
+        ["tablerowloop.index", "Row * cols + col"],
+        ["tablerowloop.row", "Current row"]
+      ]
+    },
+    {
+      "name": "images",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Access any uploaded image by filename.",
+      "props": [
+        ["images['filename.jpg']", "Image object by filename"]
+      ]
+    },
+    {
+      "name": "localization",
+      "scope": ["global"],
+      "tag": "global",
+      "desc": "Store locales and currency context.",
+      "props": [
+        ["localization.country", "Active country"],
+        ["localization.available_countries", "All countries"],
+        ["localization.language", "Active language"],
+        ["localization.available_languages", "All languages"]
+      ]
+    }
+  ]
+}
